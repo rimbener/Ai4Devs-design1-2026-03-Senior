@@ -1,6 +1,6 @@
 Prompt 1:
 ```
-You're an expert in Product, with experience in ATS (Applicant-Tracking System) @/Users/hernanlaura/projects/courses/ai4devs/Ai4Devs-design1-2026-03-Senior/ATS.avif. 
+You're an expert in Product, with experience in ATS (Applicant-Tracking System) @ATS.avif. 
 We're going to design a new ATS for the company LTI. 
 
 The key features of the system that will help to:

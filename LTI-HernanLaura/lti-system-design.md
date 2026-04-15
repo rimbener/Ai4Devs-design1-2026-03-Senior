@@ -76,14 +76,14 @@ Recruiter can regenerate the AI description with adjusted parameters (tone, seni
 **Postcondition:** A complete job posting exists in draft or published state, ready to be distributed to job boards.
 
 **Diagram**:
-```
+```text
 uc1-create-job-posting.excalidraw.json
 ```
 
 ### Use Case 3: Review AI-Screened Candidates
 **Actor**: Recruiter
 **Precondition**: A job posting has received applications and the AI screening has processed them.
-####Main Flow:
+#### Main Flow:
 
 Recruiter opens a job position and sees the candidate list ranked by AI score (0-100).
 For each candidate, the system displays: name, AI score, a short AI-generated summary explaining the match (key strengths, gaps, and fit rationale).
@@ -99,7 +99,7 @@ Recruiter flags a candidate for hiring manager review.
 **Postcondition**: Candidates are triaged into pipeline stages based on recruiter decisions informed by AI insights.
 
 **Diagram**:
-```
+```text
 uc3-review-ai-screened-candidates.excalidraw.json
 ```
 
@@ -122,15 +122,21 @@ Candidate uploads a non-standard file format — system notifies and asks for PD
 **Postcondition**: Candidate application is stored, resume is parsed, AI screening score is generated, and the candidate appears in the recruiter's pipeline.
 
 **Diagram**:
-```
+```text
 uc11-apply-to-job.excalidraw.json
 ```
 
 ## Data model
 ```mermaid
 erDiagram
+    COMPANY {
+        uuid id PK
+        string name
+        datetime created_at
+    }
     JOB_POSTING {
         uuid id PK
+        uuid company_id FK
         string title
         string department
         text description
@@ -147,6 +153,7 @@ erDiagram
 
     CANDIDATE {
         uuid id PK
+        uuid company_id FK
         string first_name
         string last_name
         string email
@@ -163,6 +170,7 @@ erDiagram
 
     APPLICATION {
         uuid id PK
+        uuid company_id FK
         uuid candidate_id FK
         uuid job_posting_id FK
         text cover_letter
@@ -179,12 +187,17 @@ erDiagram
 
     RECRUITER {
         uuid id PK
+        uuid company_id FK
         string name
         string email
         string role "recruiter/admin"
         datetime created_at
     }
 
+    COMPANY ||--o{ RECRUITER : "has"
+    COMPANY ||--o{ JOB_POSTING : "owns"
+    COMPANY ||--o{ CANDIDATE : "owns"
+    COMPANY ||--o{ APPLICATION : "owns"
     JOB_POSTING ||--o{ APPLICATION : "receives"
     CANDIDATE ||--o{ APPLICATION : "submits"
     RECRUITER ||--o{ JOB_POSTING : "creates"
@@ -263,7 +276,7 @@ graph TB
     ATH --> DB
 
     CM --> S3
-    JM --> JB
+    Q --> JB
     AM --> EMAIL
     AM --> CAL
 
@@ -292,6 +305,6 @@ graph TB
 
 ## C4 diagram
 
-```
+```text
 uc1-c4-diagram.dsl
 ```

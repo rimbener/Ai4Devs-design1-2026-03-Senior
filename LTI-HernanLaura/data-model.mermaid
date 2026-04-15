@@ -1,6 +1,12 @@
 erDiagram
+    COMPANY {
+        uuid id PK
+        string name
+        datetime created_at
+    }
     JOB_POSTING {
         uuid id PK
+        uuid company_id FK
         string title
         string department
         text description
@@ -17,6 +23,7 @@ erDiagram
 
     CANDIDATE {
         uuid id PK
+        uuid company_id FK
         string first_name
         string last_name
         string email
@@ -33,6 +40,7 @@ erDiagram
 
     APPLICATION {
         uuid id PK
+        uuid company_id FK
         uuid candidate_id FK
         uuid job_posting_id FK
         text cover_letter
@@ -49,12 +57,17 @@ erDiagram
 
     RECRUITER {
         uuid id PK
+        uuid company_id FK
         string name
         string email
         string role "recruiter/admin"
         datetime created_at
     }
 
+    COMPANY ||--o{ RECRUITER : "has"
+    COMPANY ||--o{ JOB_POSTING : "owns"
+    COMPANY ||--o{ CANDIDATE : "owns"
+    COMPANY ||--o{ APPLICATION : "owns"
     JOB_POSTING ||--o{ APPLICATION : "receives"
     CANDIDATE ||--o{ APPLICATION : "submits"
     RECRUITER ||--o{ JOB_POSTING : "creates"
